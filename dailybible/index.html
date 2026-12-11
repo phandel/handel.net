@@ -2534,6 +2534,9 @@ document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
   const h = a.getAttribute('href'); if (!h || h[0] === '#' || a.classList.contains('prayer')) return;
   const b = boxFor(a); if (!b || b.checked) return;
+  // a single reading (Old Testament, New Testament, Psalm) isn't the end of the day's reading: only the last one (Proverbs) counts
+  const p = a.closest('.psg');
+  if (p && !p.classList.contains('nviall')) { const all = [...p.parentNode.querySelectorAll(':scope > .psg:not(.nviall)')]; if (all.length && p !== all[all.length - 1]) return; }
   opened[b.dataset.s] = Date.now(); saveOpened();
 }, true);
 function itemName(b){
